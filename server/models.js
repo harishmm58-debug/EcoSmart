@@ -1,0 +1,4 @@
+import mongoose from 'mongoose';
+const S=mongoose.Schema;
+export const User=mongoose.model('User',new S({name:{type:String,required:true},email:{type:String,unique:true,required:true},password:{type:String,required:true},role:{type:String,enum:['citizen','staff','admin'],default:'citizen'},ward:String,active:{type:Boolean,default:true},points:{type:Number,default:0}},{timestamps:true}));
+export const Record=mongoose.model('Record',new S({kind:{type:String,required:true,index:true},owner:{type:S.Types.ObjectId,ref:'User',required:true,index:true},staff:{type:S.Types.ObjectId,ref:'User',index:true},title:{type:String,required:true},description:String,address:String,ward:String,category:String,quantity:{type:Number,min:0},actual:{type:Number,min:0},date:String,slot:String,urgency:String,priority:String,status:{type:String,default:'Pending'},image:String,history:[{status:String,at:Date}],rating:{type:Number,min:1,max:5}},{timestamps:true}));

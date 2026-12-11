@@ -1,0 +1,1 @@
+{"type":"module","scripts":{"dev":"node --watch index.js","start":"node index.js","seed":"node seed.js","test":"node --test"},"dependencies":{"express":"^4.21.2","mongoose":"^8.9.5","bcryptjs":"^2.4.3","jsonwebtoken":"^9.0.2","dotenv":"^16.4.7","cors":"^2.8.5"}}

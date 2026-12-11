@@ -1,0 +1,2 @@
+import 'dotenv/config';import mongoose from 'mongoose';import bcrypt from 'bcryptjs';import {User} from './models.js';
+if(!process.env.ADMIN_PASSWORD||process.env.ADMIN_PASSWORD.length<10)throw Error('Set ADMIN_PASSWORD (10+ characters)');await mongoose.connect(process.env.MONGO_URI);const email=process.env.ADMIN_EMAIL.toLowerCase();if(!await User.findOne({email}))await User.create({name:'Administrator',email,password:await bcrypt.hash(process.env.ADMIN_PASSWORD,12),role:'admin'});console.log('Administrator seed finished');await mongoose.disconnect();
